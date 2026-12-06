@@ -24,17 +24,10 @@
 class Algol24 < Formula
   desc "Retro-modern, gradually typed, self-hosting language, with its library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "1fc7724bf25b4962326dd6e98103c2e5040317b774b2368d6be5ef019fce1f3f"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.5.2.tar.gz"
+  sha256 "8b0f0b3317fcb81ef088cea6ca2427636a20131d5efcc8bae89019e1c7884a84"
   license "MIT"
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-0.5.1"
-    sha256 cellar: :any, arm64_tahoe:   "27816e36ae558007d5b326e5bf30a8d02a4ee9d5d175af9401f68d2d42183a91"
-    sha256 cellar: :any, arm64_sequoia: "5668da654a88589e0360ed8844af1d53f0efe781434d530982f5cf344a16ae3b"
-    sha256 cellar: :any, x86_64_linux:  "f85367ae5e8324c9d75d67a1227c5496dc6b0d98f012c4d5b1dbac09178d082f"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
@@ -50,7 +43,7 @@ class Algol24 < Formula
   end
 
   # ⚠️ PINNED to the same release algol24-vm.rb pins, and to a VERSION rather
-  # than a branch: the bundle is a pairing of two releases, and `algol24 0.5.1`
+  # than a branch: the bundle is a pairing of two releases, and `algol24 0.5.2`
   # carrying `algol24-library 0.3.1` says which.  The library's number is its
   # own and does not track this one -- it is a separate repository with its own
   # release events and its own defect record, where algc and algvm are two
