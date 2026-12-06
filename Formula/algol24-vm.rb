@@ -17,17 +17,10 @@
 class Algol24Vm < Formula
   desc "Bytecode machine for Algol-24, with the Algol-24 runtime library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.5.2.tar.gz"
-  sha256 "8b0f0b3317fcb81ef088cea6ca2427636a20131d5efcc8bae89019e1c7884a84"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.5.3.tar.gz"
+  sha256 "8535d18cf3df94a90e13323eda428822d4d5a3bdf781b389098ec24906136f92"
   license "MIT"
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-vm-0.5.2"
-    sha256 cellar: :any, arm64_tahoe:   "800bbfb97d427cc5925c93c4876c12ee41a13e41657c3d696bb4b222f7c3e4de"
-    sha256 cellar: :any, arm64_sequoia: "fda05c8ee868110e0ff8dc4c9452c29b49cac057a662f4fabb1f8ef00d74018e"
-    sha256 cellar: :any, x86_64_linux:  "0b85530eff4efc50a2eebdd3fbcf887de656dcdc72acb5498e73ebd8c4f16a07"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
@@ -45,7 +38,7 @@ class Algol24Vm < Formula
   end
 
   # ⚠️ PINNED, and to a VERSION rather than a branch: the bundle is a pairing
-  # of two releases, and `algol24-vm 0.5.2` carrying `algol24-library 0.3.1`
+  # of two releases, and `algol24-vm 0.5.3` carrying `algol24-library 0.3.1`
   # says which.  The library's number is its own and does not track this one --
   # it is a separate repository with its own release events and its own defect
   # record, where algc and algvm are two binaries from one tree and so share a
