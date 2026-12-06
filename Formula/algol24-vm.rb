@@ -22,6 +22,13 @@ class Algol24Vm < Formula
   license "MIT"
   head "https://github.com/schildawg/algol24.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-vm-0.5.4"
+    sha256 cellar: :any, arm64_tahoe:   "9047f551ec7597ca2c94ab00dbb347d43710293ee6cb66d579bf690b798939e4"
+    sha256 cellar: :any, arm64_sequoia: "646aafee51b6ab917e301ab05c4e086a42d4c9b3399abf3032e6f46cf78decbd"
+    sha256 cellar: :any, x86_64_linux:  "443bfb9e5a23f359a427d313c47106ea01e7117feb5f58710aaf1592456f2036"
+  end
+
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
   # and fails the formula for it.  Homebrew's sdl2 has become a compatibility
