@@ -24,17 +24,10 @@
 class Algol24 < Formula
   desc "Retro-modern, gradually typed, self-hosting language, with its library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "62086fd1c6ce5dc4d42c8b0a00b22a648a868877d1e1e9a0c2d2e9701d055185"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "58f5926824c2d57fa2b5f791c885e9b85c68a11948b2eab0a8a9ae3673dba895"
   license "MIT"
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-0.7.0"
-    sha256 cellar: :any, arm64_tahoe:   "747a8fc86524128b3c827ccc3dbf8e6f0d693c1be43a60768038fd9c368aa15d"
-    sha256 cellar: :any, arm64_sequoia: "d1422bbb34e860d9919b240a20c4ac98dc088383e5f3ce46d7b6ee95c9dc7bb2"
-    sha256 cellar: :any, x86_64_linux:  "12ad30ac61bbf7398a307814691e84b8220aa3900d4515bdf0de559c3500ad6c"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
@@ -50,14 +43,14 @@ class Algol24 < Formula
   end
 
   # ⚠️ PINNED to the same release algol24-vm.rb pins, and to a VERSION rather
-  # than a branch: the bundle is a pairing of two releases, and `algol24 0.5.7`
-  # carrying `algol24-library 0.3.1` says which.  The library's number is its
-  # own and does not track this one -- it is a separate repository with its own
-  # release events and its own defect record, where algc and algvm are two
-  # binaries from one tree and so share a version.
+  # than a branch: the bundle is a pairing of two releases, and the pair of
+  # numbers here says which.  The library's number is its own and does not
+  # track this one -- it is a separate repository with its own release events
+  # and its own defect record, where algc and algvm are two binaries from one
+  # tree and so share a version.
   resource "library" do
-    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.3.1.tar.gz"
-    sha256 "1f3c9c523222418ed1cc29e78647d8557f28fa804c0d536b059ae91d835d9727"
+    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.4.0.tar.gz"
+    sha256 "bf9c4a5e3b6b52de8f667a406c2edac946c67ce86012855392d9c075d2f7b60f"
   end
 
   def install
