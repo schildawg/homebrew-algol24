@@ -27,14 +27,15 @@ class Algol24 < Formula
   url "https://github.com/schildawg/algol24/archive/refs/tags/v0.7.2.tar.gz"
   sha256 "f963462674b2b589acfcf6355bf7de3bb5593c5c16c6f3d7ae264e2860d95470"
   license "MIT"
-  head "https://github.com/schildawg/algol24.git", branch: "main"
 
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-0.7.2"
-    sha256 cellar: :any, arm64_tahoe:   "ddb9a3c83085afb6ea52afb5556bcccb4311adb3adcc66d9d3dd0e3f4eccb81d"
-    sha256 cellar: :any, arm64_sequoia: "3315220016a0396548fe5978d2627b55e5448c2799d256fbcf7c39f9230e096f"
-    sha256 cellar: :any, x86_64_linux:  "c0deeff83105bf1afe105a312b2f991b5b15f435b6635770af988b3bff38ff33"
-  end
+  # ⚠️ A REVISION RATHER THAN A VERSION, because nothing in the CORE changed:
+  # this release pairs the same algol24 with a newer library.  Homebrew keys a
+  # bottle on version AND revision, so bumping it is what makes an installed
+  # keg upgrade when only the pinned library has moved -- and it keeps the
+  # core's own three version sites honest, which spec/spec.sh holds to the
+  # tag.  Reset it to nothing when the version next moves.
+  revision 1
+  head "https://github.com/schildawg/algol24.git", branch: "main"
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
@@ -56,8 +57,8 @@ class Algol24 < Formula
   # and its own defect record, where algc and algvm are two binaries from one
   # tree and so share a version.
   resource "library" do
-    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.4.0.tar.gz"
-    sha256 "bf9c4a5e3b6b52de8f667a406c2edac946c67ce86012855392d9c075d2f7b60f"
+    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.4.1.tar.gz"
+    sha256 "e6a68a5e908ba42dfa22345cc7963a93d3588c938359cc76d0c4b1c7ce5f42f1"
   end
 
   def install
