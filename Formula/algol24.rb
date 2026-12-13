@@ -24,25 +24,11 @@
 class Algol24 < Formula
   desc "Retro-modern, gradually typed, self-hosting language, with its library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "f963462674b2b589acfcf6355bf7de3bb5593c5c16c6f3d7ae264e2860d95470"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.7.3.tar.gz"
+  sha256 "f3d6a3847dd25ff81ea17d562fa041cfa07972aeacd7ad2083c58d2b0d21fc74"
   license "MIT"
 
-  # ⚠️ A REVISION RATHER THAN A VERSION, because nothing in the CORE changed:
-  # this release pairs the same algol24 with a newer library.  Homebrew keys a
-  # bottle on version AND revision, so bumping it is what makes an installed
-  # keg upgrade when only the pinned library has moved -- and it keeps the
-  # core's own three version sites honest, which spec/spec.sh holds to the
-  # tag.  Reset it to nothing when the version next moves.
-  revision 1
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-0.7.2_1"
-    sha256 cellar: :any, arm64_tahoe:   "ec5cd77285ef6d4c6a8ac16c24bed267da9e7138737e75cd7767ae4e3eaf1093"
-    sha256 cellar: :any, arm64_sequoia: "82546c2da9578cd2e3ed3857e93688a6af9d30679e0bb9a13dc1f8e9bfa2fa36"
-    sha256 cellar: :any, x86_64_linux:  "503dc8a2a8abdf9b3aff2790a3f58b980bb924708924aa5d488c492b228c5eef"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
