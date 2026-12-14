@@ -17,18 +17,11 @@
 class Algol24Vm < Formula
   desc "Bytecode machine for Algol-24, with the Algol-24 runtime library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.7.6.tar.gz"
-  sha256 "08fd6ff2adba9124b2b62dfcaaf7520403296d8e0147aa9969f332e8c1b58f85"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.7.7.tar.gz"
+  sha256 "00c2ae8e1b4397539d88243884eeee46babd70d4a4159a0423286c4ed8412e59"
   license "MIT"
 
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-vm-0.7.6"
-    sha256 cellar: :any, arm64_tahoe:   "cea2deca573f398e0e5ac14f53a95b04e35a645a95e2d7234967710586b9c3bc"
-    sha256 cellar: :any, arm64_sequoia: "0b26d7f0db778e787c7a06487a31c3173f22437b818254bd1999e3df1bade50e"
-    sha256 cellar: :any, x86_64_linux:  "4f49b66ee4cc8ccc58f070a08b0d62f3aa58a1ab496bb98fbf80ad4dfaaaeb96"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
