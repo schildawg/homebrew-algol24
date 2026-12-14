@@ -37,6 +37,19 @@ jobs:
         # which `gh pr checks` reports as "fail", so it reads like a formula
         # problem rather than a retired image.
         #
+        # ⚠️ AND A JOB WITH NO STEPS AT ALL IS CAPACITY, NOT FAILURE, which is a
+        # second way this reads as a formula problem. `gh pr checks` reports a
+        # cancelled job as "fail"; `gh run view --json jobs` shows whether it was
+        # cancelled with `"steps": []`, meaning it never got a runner, and a
+        # cancelled job keeps NO LOGS -- `BlobNotFound` -- where a failing step
+        # always has them. v0.7.6 waited 15m02s for a macos-15 runner twice and
+        # ran nothing both times, while the same commit passed on macos-26 and
+        # ubuntu-24.04 and its suite measured identical to v0.7.5 locally.
+        #
+        # So: read the CONCLUSION and the step list before reading the diff.
+        # macos-14 cancels in under a second; starvation cancels after minutes;
+        # a real failure has logs.
+        #
         # Nothing else can replace it: a bottle's tag comes from the OS that
         # BUILT it, so only a macos-14 runner makes an arm64_sonoma bottle.
         # Sonoma therefore has no bottle from here on and installs from source,
