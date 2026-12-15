@@ -24,18 +24,11 @@
 class Algol24 < Formula
   desc "Retro-modern, gradually typed, self-hosting language, with its library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.2.tar.gz"
-  sha256 "0d9fb64ed136f347a097af3466bc8208a14c244e432189274a12a740c7c75425"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.3.tar.gz"
+  sha256 "7e0aeae5577fb32a89e7d94315ea433254f8bf8d1c54dabb58a21168b9713a9d"
   license "MIT"
 
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-0.8.2"
-    sha256 cellar: :any, arm64_tahoe:   "438f1f17ba78fb3271f85e7ad4b3007875c7742b098af1859032a422da9ba70e"
-    sha256 cellar: :any, arm64_sequoia: "727deb8d645f06b6b06d7dacb2d5282caf7b8864da08f355a8dc9dbec033994a"
-    sha256 cellar: :any, x86_64_linux:  "98f402f16297406e0e59491a537fed353bb0525cd5fe5d935693c2836b1f602c"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
