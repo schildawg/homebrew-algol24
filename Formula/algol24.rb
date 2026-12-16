@@ -24,17 +24,11 @@
 class Algol24 < Formula
   desc "Retro-modern, gradually typed, self-hosting language, with its library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.5.tar.gz"
-  sha256 "517dd01165c8f97ebd351922a05f2b8303ad2139281ef28d9796f3f151e3f451"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.6.tar.gz"
+  sha256 "934c1815724c0de7ecb97afceb27da152e67dd6720dd84dc556788d93aaad1e7"
   license "MIT"
 
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-0.8.5"
-    sha256 cellar: :any, arm64_tahoe:  "240846068f6e1432b3d90bfe7ed5214dc0c57de88f1a91df1e4def2d38febf63"
-    sha256 cellar: :any, x86_64_linux: "fbedb2979e5e0ef744bc796478244503640c2e310250fce5880eaeb3e3d34651"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
@@ -56,8 +50,8 @@ class Algol24 < Formula
   # and its own defect record, where algc and algvm are two binaries from one
   # tree and so share a version.
   resource "library" do
-    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.5.0.tar.gz"
-    sha256 "e3fd2c94cb07fdf64ad24627f25b3bddf637fe8c7ae9e4ddecdfe67dbb70a69a"
+    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.5.2.tar.gz"
+    sha256 "32dfd9c7a8c313b9a0847c78f5dea0543f6acca73de026547df93c902ab3aedb"
   end
 
   def install
