@@ -17,18 +17,11 @@
 class Algol24Vm < Formula
   desc "Bytecode machine for Algol-24, with the Algol-24 runtime library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.4.tar.gz"
-  sha256 "d7f1986465e246a2cdad5ecaf82a59b22e47bd8771c37b11e16effe01fd8fc43"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.5.tar.gz"
+  sha256 "517dd01165c8f97ebd351922a05f2b8303ad2139281ef28d9796f3f151e3f451"
   license "MIT"
 
   head "https://github.com/schildawg/algol24.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-vm-0.8.4"
-    sha256 cellar: :any, arm64_tahoe:   "b64053581dac172d679a3c2c0317e7c777fa158368a32bb01eea985354c62436"
-    sha256 cellar: :any, arm64_sequoia: "460793079c1957039238dae7423c1ee0b69db7af99e45f3154a7fabb9974939e"
-    sha256 cellar: :any, x86_64_linux:  "2620854fd3882992f02d2662182c606e5c78b57c388088ae45cd1d9ec0a9eed6"
-  end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
   # --test` reports a dylib reached through an alias as an INDIRECT dependency
@@ -51,8 +44,8 @@ class Algol24Vm < Formula
   # repository with its own release events and its own defect record, where
   # algc and algvm are two binaries from one tree and so share a version.
   resource "library" do
-    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.4.1.tar.gz"
-    sha256 "e6a68a5e908ba42dfa22345cc7963a93d3588c938359cc76d0c4b1c7ce5f42f1"
+    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.5.0.tar.gz"
+    sha256 "e3fd2c94cb07fdf64ad24627f25b3bddf637fe8c7ae9e4ddecdfe67dbb70a69a"
   end
 
   def install
