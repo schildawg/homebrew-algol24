@@ -24,8 +24,8 @@
 class Algol24 < Formula
   desc "Retro-modern, gradually typed, self-hosting language, with its library"
   homepage "https://github.com/schildawg/algol24"
-  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.7.tar.gz"
-  sha256 "0f4fc1eb69e6d37409f35c9bd658ec841e75faf404f9ba36cbe65a2c51ac933b"
+  url "https://github.com/schildawg/algol24/archive/refs/tags/v0.8.8.tar.gz"
+  sha256 "ee298b35bbc7517359ee9d0149416c5750e5523588f6e3286cce11bea3b8feff"
   license "MIT"
 
   head "https://github.com/schildawg/algol24.git", branch: "main"
@@ -56,8 +56,8 @@ class Algol24 < Formula
   # and its own defect record, where algc and algvm are two binaries from one
   # tree and so share a version.
   resource "library" do
-    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.5.2.tar.gz"
-    sha256 "32dfd9c7a8c313b9a0847c78f5dea0543f6acca73de026547df93c902ab3aedb"
+    url "https://github.com/schildawg/algol24-library/archive/refs/tags/v0.5.3.tar.gz"
+    sha256 "7e650f501a695d2c98876577b5f9794f5a5adbcbe6904b20be235fac1c64045b"
   end
 
   def install
