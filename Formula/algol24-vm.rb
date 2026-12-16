@@ -24,9 +24,9 @@ class Algol24Vm < Formula
   head "https://github.com/schildawg/algol24.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-vm-0.8.7"
-    sha256 cellar: :any, arm64_tahoe:  "4d534c2840d34f494aa99e41d261b2674c73aa0b5e6fb28f25f13eb0cf05f4fa"
-    sha256 cellar: :any, x86_64_linux: "9bd69ea9849b797c0af58c04c699c140af389a9e6cd958a2285000093e138ca6"
+    root_url "https://github.com/schildawg/homebrew-algol24/releases/download/algol24-vm-0.8.8"
+    sha256 cellar: :any, arm64_tahoe:  "dee24e7efeea112cdcf4660ad5c32dbb5b5455a268ddae94756f42d05c5da224"
+    sha256 cellar: :any, x86_64_linux: "d72797b95c6a42abd53a4fc490eba0c2c639ed86e14dd6676b76284644da4f1c"
   end
 
   # ⚠️ sdl2-compat AND NOT sdl2, which is merely its alias -- `brew linkage
